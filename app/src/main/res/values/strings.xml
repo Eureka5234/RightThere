@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">JnuExperiment2025</string>
+    <string name="hello_zhuhai">Hello Zhuhai</string>
+    <string name="hello_jnu">Hello JNU</string>
 </resources>

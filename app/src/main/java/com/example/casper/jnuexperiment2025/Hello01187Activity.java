@@ -1,6 +1,7 @@
 package com.example.casper.jnuexperiment2025;
 
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,5 +21,8 @@ public class Hello01187Activity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        TextView textView = findViewById(R.id.textview_hello_zhuhai);
+        textView.setText(R.string.hello_jnu);
     }
 }
