@@ -16,12 +16,14 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Hello01187Activity extends AppCompatActivity {
-    private String clickedNumber = "";
-    private TextView textViewDisplay;
 
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -32,86 +34,28 @@ public class Hello01187Activity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
-        textViewDisplay = findViewById(R.id.textview_display);
-        updateDisplay();
-        setupNumberButtons();
-        setupFunctionButtons();
+        setupRecyclerView();
     }
+    private void setupRecyclerView() {
+        // 1. 获取RecyclerView实例
+        RecyclerView recyclerView = findViewById(R.id.recycler_view_my_books);
 
-    private void setupNumberButtons(){
-        int[] numberButtonIds = {
-                R.id.buttonview_number_0, R.id.buttonview_number_1, R.id.buttonview_number_2,
-                R.id.buttonview_number_3, R.id.buttonview_number_4, R.id.buttonview_number_5,
-                R.id.buttonview_number_6, R.id.buttonview_number_7, R.id.buttonview_number_8,
-                R.id.buttonview_number_9
-        };
+        // 2. 设置布局管理器（决定item的排列方式）
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        for (int id : numberButtonIds) {
-            findViewById(id).setOnClickListener(new View.OnClickListener(){
-                @Override
-                public void onClick(View v) {
-                    Button button = (Button) v;
-                    String number = button.getText().toString();
+        // 3. 创建数据列表
+        List<Book> bookList = getListBooks();
 
-                    clickedNumber += number;
-                    updateDisplay();
-                }
-            });
-        }
+        // 4. 创建适配器实例并设置给RecyclerView
+        RecyclerViewBookAdapter adapter = new RecyclerViewBookAdapter(bookList);
+        recyclerView.setAdapter(adapter);
     }
-
-    private void setupFunctionButtons() {
-        findViewById(R.id.buttonview_remove).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showClearConfirmationDialog();
-            }
-        });
-
-        findViewById(R.id.buttonview_input).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (clickedNumber.isEmpty()) {
-                    Toast.makeText(Hello01187Activity.this,
-                            "You have input number: (empty)", Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(Hello01187Activity.this,
-                            "You have input number: " + clickedNumber, Toast.LENGTH_LONG).show();
-                }
-            }
-        });
-    }
-
-    private void showClearConfirmationDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("确认清除")
-                .setMessage("Are you sure to clean the number?")
-                .setPositiveButton("确定", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        // 用户选择确定，清空数字
-                        clickedNumber = "";
-                        updateDisplay();
-                        Toast.makeText(Hello01187Activity.this, "数字已清除", Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton("取消", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        // 用户选择取消，不进行任何操作
-                        dialog.dismiss();
-                    }
-                })
-                .create()
-                .show();
-    }
-
-    private void updateDisplay() {
-        if (clickedNumber.isEmpty()) {
-            textViewDisplay.setText("请输入数字");
-        } else {
-            textViewDisplay.setText(clickedNumber);
-        }
+    private List<Book> getListBooks() {
+        List<Book> bookList = new ArrayList<>();
+        bookList.add(new Book("无名之书", R.drawable.book_no_name));
+        bookList.add(new Book("软件项目管理案例教程（第3版）", R.drawable.book_2));
+        bookList.add(new Book("信息安全数学基础（第2版）", R.drawable.book_1));
+        // ... 添加其他书籍
+        return bookList;
     }
 }
