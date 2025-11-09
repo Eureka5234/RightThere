@@ -1,0 +1,101 @@
+package com.example.casper.jnuexperiment2025;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class EditBookActivity extends AppCompatActivity {
+
+    private EditText editTextBookName, editTextBookPrice;
+    private int operationType;
+    private Book currentBook;
+    private int position;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_edit_book);
+
+        // 初始化视图组件
+        editTextBookName = findViewById(R.id.edit_text_book_name);
+        editTextBookPrice = findViewById(R.id.edit_text_book_price);
+        Button buttonSave = findViewById(R.id.button_save);
+
+        // 获取操作类型和数据
+        Intent intent = getIntent();
+        operationType = intent.getIntExtra("operation_type", -1);
+        position = intent.getIntExtra("position", -1);
+
+        if (operationType == Hello01187Activity.OPERATION_UPDATE) {
+            currentBook = (Book) intent.getSerializableExtra("book");
+            if (currentBook != null) {
+                // 修正：setText方法在EditText上调用，不是View
+                editTextBookName.setText(currentBook.getTitle());
+                // 修正：String.valueOf 不是 valerOf
+                editTextBookPrice.setText(String.valueOf(currentBook.getPrice()));
+            }
+            setTitle("更新书籍");
+        } else {
+            setTitle("添加书籍");
+        }
+
+        buttonSave.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                saveBookData();
+            }
+        });
+    }
+
+    private void saveBookData() {
+        String bookName = editTextBookName.getText().toString().trim();
+        String priceStr = editTextBookPrice.getText().toString().trim();
+
+        if (bookName.isEmpty()) {
+            editTextBookName.setError("请输入书名");
+            return;
+        }
+
+        if (priceStr.isEmpty()) {
+            editTextBookPrice.setError("请输入价格");
+            return;
+        }
+
+        double price;
+        try {
+            price = Double.parseDouble(priceStr);
+        } catch (NumberFormatException e) {
+            editTextBookPrice.setError("请输入有效的价格");
+            return;
+        }
+
+        // 创建新的Book对象
+        int coverResId;
+        if (currentBook != null && operationType == Hello01187Activity.OPERATION_UPDATE) {
+            // 更新时保持原有封面
+            coverResId = currentBook.getCoverResourceId();
+        } else {
+            // 添加时使用默认图片
+            coverResId = R.drawable.book_no_name;
+        }
+
+        Book book = new Book(bookName, coverResId, price);
+
+        Intent resultIntent = new Intent();
+        resultIntent.putExtra("book", book);
+        resultIntent.putExtra("operation_type", operationType);
+
+        if (operationType == Hello01187Activity.OPERATION_ADD) {
+            resultIntent.putExtra("insert_position", getIntent().getIntExtra("insert_position", -1));
+        } else if (operationType == Hello01187Activity.OPERATION_UPDATE) {
+            resultIntent.putExtra("position", position);
+        }
+
+        setResult(RESULT_OK, resultIntent);
+        finish();
+    }
+}
