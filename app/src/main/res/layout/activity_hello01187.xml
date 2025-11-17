@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Hello01187Activity">
+    tools:context=".activity.Hello01187Activity">
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_view_my_books"

@@ -1,4 +1,4 @@
-package com.example.casper.jnuexperiment2025;
+package com.example.casper.jnuexperiment2025.activity;
 
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
@@ -9,7 +9,6 @@ import android.view.ContextMenu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
-
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultCallback;
@@ -21,19 +20,21 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
-import java.util.ArrayList;
+import com.example.casper.jnuexperiment2025.adapter.RecyclerViewBookAdapter;
+import com.example.casper.jnuexperiment2025.dataop.Book;
+import com.example.casper.jnuexperiment2025.dataop.BookDataManager;
+import com.example.casper.jnuexperiment2025.R;
 import java.util.List;
 
 public class Hello01187Activity extends AppCompatActivity {
 
-    // 将常量改为public
     public static final int OPERATION_ADD = 0;
     public static final int OPERATION_UPDATE = 1;
 
     private RecyclerViewBookAdapter adapter;
     private List<Book> bookList;
-    private ActivityResultLauncher<Intent> editBookLauncher;
+    private ActivityResultLauncher<Intent> bookDetailsLauncher;
+    private BookDataManager bookDataManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,6 +47,9 @@ public class Hello01187Activity extends AppCompatActivity {
             return insets;
         });
 
+        // 初始化数据管理器
+        bookDataManager = new BookDataManager(this);
+
         // 初始化ActivityResultLauncher
         setupActivityResultLauncher();
 
@@ -54,42 +58,30 @@ public class Hello01187Activity extends AppCompatActivity {
     }
 
     private void setupActivityResultLauncher() {
-        editBookLauncher = registerForActivityResult(
+        bookDetailsLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 new ActivityResultCallback<ActivityResult>() {
                     @Override
                     public void onActivityResult(ActivityResult result) {
                         if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                            handleEditBookResult(result.getData());
+                            handleBookDetailsResult(result.getData());
                         }
                     }
                 });
     }
 
     private void setupRecyclerView() {
-        // 1. 获取RecyclerView实例
         RecyclerView recyclerView = findViewById(R.id.recycler_view_my_books);
-
-        // 2. 设置布局管理器（决定item的排列方式）
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        // 3. 创建数据列表
-        bookList = getListBooks();
+        // 从文件加载数据
+        bookList = bookDataManager.loadBooks();
 
-        // 4. 创建适配器实例并设置给RecyclerView
         adapter = new RecyclerViewBookAdapter(bookList);
         recyclerView.setAdapter(adapter);
 
-        // 5. 为RecyclerView注册上下文菜单
+        // 为RecyclerView注册上下文菜单
         registerForContextMenu(recyclerView);
-    }
-
-    private List<Book> getListBooks() {
-        List<Book> bookList = new ArrayList<>();
-        bookList.add(new Book("无名之书", R.drawable.book_no_name, 29.9));
-        bookList.add(new Book("软件项目管理案例教程（第3版）", R.drawable.book_2, 45.0));
-        bookList.add(new Book("信息安全数学基础（第2版）", R.drawable.book_1, 38.5));
-        return bookList;
     }
 
     // 创建上下文菜单
@@ -110,27 +102,23 @@ public class Hello01187Activity extends AppCompatActivity {
 
         int itemId = item.getItemId();
 
-        // 使用 if-else 代替 switch
         if (itemId == R.id.menu_add) {
-            // 启动添加Activity，在当前位置后方插入
-            Intent addIntent = new Intent(this, EditBookActivity.class);
+            Intent addIntent = new Intent(this, BookDetailsActivity.class);
             addIntent.putExtra("operation_type", OPERATION_ADD);
-            addIntent.putExtra("insert_position", position + 1); // 在当前位置后面插入
-            editBookLauncher.launch(addIntent);
+            addIntent.putExtra("insert_position", position + 1);
+            bookDetailsLauncher.launch(addIntent);
 
         } else if (itemId == R.id.menu_update) {
-            // 启动更新Activity，传递当前书籍信息
             Book currentBook = adapter.getBookAt(position);
             if (currentBook != null) {
-                Intent updateIntent = new Intent(this, EditBookActivity.class);
+                Intent updateIntent = new Intent(this, BookDetailsActivity.class);
                 updateIntent.putExtra("operation_type", OPERATION_UPDATE);
                 updateIntent.putExtra("book", currentBook);
                 updateIntent.putExtra("position", position);
-                editBookLauncher.launch(updateIntent);
+                bookDetailsLauncher.launch(updateIntent);
             }
 
         } else if (itemId == R.id.menu_delete) {
-            // 显示确认删除对话框
             showDeleteConfirmationDialog(position);
 
         } else {
@@ -140,7 +128,7 @@ public class Hello01187Activity extends AppCompatActivity {
         return true;
     }
 
-    private void handleEditBookResult(Intent data) {
+    private void handleBookDetailsResult(Intent data) {
         int operationType = data.getIntExtra("operation_type", -1);
         Book returnedBook = (Book) data.getSerializableExtra("book");
 
@@ -153,12 +141,14 @@ public class Hello01187Activity extends AppCompatActivity {
             int insertPosition = data.getIntExtra("insert_position", -1);
             if (insertPosition != -1) {
                 adapter.addBook(insertPosition, returnedBook);
+                saveData();
                 Toast.makeText(this, "添加成功", Toast.LENGTH_SHORT).show();
             }
         } else if (operationType == OPERATION_UPDATE) {
             int updatePosition = data.getIntExtra("position", -1);
             if (updatePosition != -1) {
                 adapter.updateBook(updatePosition, returnedBook);
+                saveData();
                 Toast.makeText(this, "更新成功", Toast.LENGTH_SHORT).show();
             }
         }
@@ -172,10 +162,22 @@ public class Hello01187Activity extends AppCompatActivity {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         adapter.removeBook(position);
+                        saveData();
                         Toast.makeText(Hello01187Activity.this, "删除成功", Toast.LENGTH_SHORT).show();
                     }
                 })
                 .setNegativeButton("取消", null)
                 .show();
+    }
+
+    /**
+     * 保存数据到文件
+     */
+    private void saveData() {
+        // 从适配器获取当前数据列表
+        boolean success = bookDataManager.saveBooks(bookList);
+        if (!success) {
+            Toast.makeText(this, "保存数据失败", Toast.LENGTH_SHORT).show();
+        }
     }
 }

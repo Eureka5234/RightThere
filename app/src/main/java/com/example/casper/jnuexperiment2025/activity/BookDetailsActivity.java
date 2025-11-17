@@ -1,14 +1,17 @@
-package com.example.casper.jnuexperiment2025;
+package com.example.casper.jnuexperiment2025.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 
-public class EditBookActivity extends AppCompatActivity {
+import com.example.casper.jnuexperiment2025.R;
+import com.example.casper.jnuexperiment2025.dataop.Book;
+
+public class BookDetailsActivity extends AppCompatActivity {
 
     private EditText editTextBookName, editTextBookPrice;
     private int operationType;
@@ -18,7 +21,7 @@ public class EditBookActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_edit_book);
+        setContentView(R.layout.activity_book_details);
 
         // 初始化视图组件
         editTextBookName = findViewById(R.id.edit_text_book_name);

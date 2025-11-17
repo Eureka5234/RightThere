@@ -15,7 +15,7 @@
 
         <!-- 设置 Hello01187Activity 为主启动Activity -->
         <activity
-            android:name=".Hello01187Activity"
+            android:name=".activity.Hello01187Activity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -25,8 +25,17 @@
 
         <!-- 添加 EditBookActivity，使用现有主题 -->
         <activity
-            android:name=".EditBookActivity"
+            android:name=".activity.BookDetailsActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".activity.Hello01187Activity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
         <!-- 其他Activity移除LAUNCHER属性 -->
         <activity
