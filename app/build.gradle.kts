@@ -41,4 +41,8 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+
+    // 使用版本目录中的新依赖
+    implementation(libs.viewpager2)
+    implementation(libs.fragment)
 }

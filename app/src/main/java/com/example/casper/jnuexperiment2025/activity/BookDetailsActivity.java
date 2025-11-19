@@ -5,13 +5,16 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import com.example.casper.jnuexperiment2025.R;
 import com.example.casper.jnuexperiment2025.dataop.Book;
+import com.example.casper.jnuexperiment2025.fragment.BookListFragment;
 
 public class BookDetailsActivity extends AppCompatActivity {
+
+    // 在BookDetailsActivity中定义相同的常量
+    public static final int OPERATION_ADD = 0;
+    public static final int OPERATION_UPDATE = 1;
 
     private EditText editTextBookName, editTextBookPrice;
     private int operationType;
@@ -33,12 +36,11 @@ public class BookDetailsActivity extends AppCompatActivity {
         operationType = intent.getIntExtra("operation_type", -1);
         position = intent.getIntExtra("position", -1);
 
-        if (operationType == Hello01187Activity.OPERATION_UPDATE) {
+        // 使用当前类中定义的常量
+        if (operationType == OPERATION_UPDATE) {
             currentBook = (Book) intent.getSerializableExtra("book");
             if (currentBook != null) {
-                // 修正：setText方法在EditText上调用，不是View
                 editTextBookName.setText(currentBook.getTitle());
-                // 修正：String.valueOf 不是 valerOf
                 editTextBookPrice.setText(String.valueOf(currentBook.getPrice()));
             }
             setTitle("更新书籍");
@@ -78,7 +80,7 @@ public class BookDetailsActivity extends AppCompatActivity {
 
         // 创建新的Book对象
         int coverResId;
-        if (currentBook != null && operationType == Hello01187Activity.OPERATION_UPDATE) {
+        if (currentBook != null && operationType == OPERATION_UPDATE) {
             // 更新时保持原有封面
             coverResId = currentBook.getCoverResourceId();
         } else {
@@ -92,9 +94,9 @@ public class BookDetailsActivity extends AppCompatActivity {
         resultIntent.putExtra("book", book);
         resultIntent.putExtra("operation_type", operationType);
 
-        if (operationType == Hello01187Activity.OPERATION_ADD) {
+        if (operationType == OPERATION_ADD) {
             resultIntent.putExtra("insert_position", getIntent().getIntExtra("insert_position", -1));
-        } else if (operationType == Hello01187Activity.OPERATION_UPDATE) {
+        } else if (operationType == OPERATION_UPDATE) {
             resultIntent.putExtra("position", position);
         }
 
