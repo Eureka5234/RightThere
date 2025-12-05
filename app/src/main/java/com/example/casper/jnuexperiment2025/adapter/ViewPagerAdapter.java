@@ -6,7 +6,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import com.example.casper.jnuexperiment2025.fragment.BookListFragment;
 import com.example.casper.jnuexperiment2025.fragment.WebViewFragment;
-import com.example.casper.jnuexperiment2025.fragment.MapFragment;
+import com.example.casper.jnuexperiment2025.fragment.TencentMapFragment; // 改为TencentMapFragment
 
 public class ViewPagerAdapter extends FragmentStateAdapter {
 
@@ -25,7 +25,7 @@ public class ViewPagerAdapter extends FragmentStateAdapter {
             case 1:
                 return new WebViewFragment();
             case 2:
-                return new MapFragment();
+                return new TencentMapFragment(); // 改为TencentMapFragment
             default:
                 return new BookListFragment();
         }

@@ -2,7 +2,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!--腾讯地图 SDK 要求的权限(开始)-->
+    <!--访问网络获取地图服务-->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!--检查网络可用性-->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- 访问WiFi状态 -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!--需要外部存储写权限用于保存地图缓存-->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <!--获取 device id 辨别设备-->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <!--腾讯地图 SDK 要求的权限(结束)-->
 
     <application
         android:allowBackup="true"
@@ -15,6 +26,11 @@
         android:theme="@style/Theme.JnuExperiment2025"
         tools:ignore="GoogleAppIndexingWarning">
 
+        <!-- 腾讯地图SDK密钥配置 -->
+        <meta-data
+            android:name="TencentMapSDK"
+            android:value="XBCBZ-XVGKQ-JYC5M-BYBC4-PFEP6-FPF2D"/>
+
         <!-- 设置 Hello01187Activity 为主启动Activity -->
         <activity
             android:name=".activity.Hello01187Activity"
@@ -25,29 +41,16 @@
             </intent-filter>
         </activity>
 
-        <!-- 添加 EditBookActivity，使用现有主题 -->
+        <!-- 其他Activity -->
         <activity
             android:name=".activity.BookDetailsActivity"
             android:exported="false" />
-
-        <activity
-            android:name=".activity.Hello01187Activity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <!-- 其他Activity移除LAUNCHER属性 -->
         <activity
             android:name=".ImageViewActivity"
             android:exported="false" />
-
         <activity
             android:name=".MainActivity"
             android:exported="false" />
-
         <activity
             android:name=".MainCasperActivity"
             android:exported="false" />
