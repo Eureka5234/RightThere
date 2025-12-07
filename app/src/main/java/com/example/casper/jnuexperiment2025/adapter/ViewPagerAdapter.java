@@ -4,13 +4,15 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
+
 import com.example.casper.jnuexperiment2025.fragment.BookListFragment;
 import com.example.casper.jnuexperiment2025.fragment.WebViewFragment;
-import com.example.casper.jnuexperiment2025.fragment.TencentMapFragment; // 改为TencentMapFragment
+import com.example.casper.jnuexperiment2025.fragment.TencentMapFragment;
+import com.example.casper.jnuexperiment2025.fragment.ClockFragment; // 新增导入
 
 public class ViewPagerAdapter extends FragmentStateAdapter {
 
-    private static final int TAB_COUNT = 3;
+    private static final int TAB_COUNT = 4; // 从3改为4，添加时钟Tab
 
     public ViewPagerAdapter(@NonNull FragmentActivity fragmentActivity) {
         super(fragmentActivity);
@@ -25,7 +27,9 @@ public class ViewPagerAdapter extends FragmentStateAdapter {
             case 1:
                 return new WebViewFragment();
             case 2:
-                return new TencentMapFragment(); // 改为TencentMapFragment
+                return new TencentMapFragment();
+            case 3: // 新增时钟Tab
+                return new ClockFragment();
             default:
                 return new BookListFragment();
         }

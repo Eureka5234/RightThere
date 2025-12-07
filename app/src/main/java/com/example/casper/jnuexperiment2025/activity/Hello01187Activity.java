@@ -1,12 +1,14 @@
 package com.example.casper.jnuexperiment2025.activity;
 
 import android.os.Bundle;
+
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.viewpager2.widget.ViewPager2;
+
 import com.example.casper.jnuexperiment2025.R;
 import com.example.casper.jnuexperiment2025.adapter.ViewPagerAdapter;
 import com.example.casper.jnuexperiment2025.fragment.WebViewFragment;
@@ -53,6 +55,9 @@ public class Hello01187Activity extends AppCompatActivity {
                             break;
                         case 2:
                             tab.setText("地图");
+                            break;
+                        case 3: // 新增时钟Tab
+                            tab.setText("时钟");
                             break;
                     }
                 }
